@@ -70,7 +70,6 @@ public class ProduitController {
                 .map(ProduitReponse::depuis);
     }
 
-    // POST signale une modification ; GET sur cette URL renvoie désormais HTTP 405.
     @PostMapping("/decrementer-stock")
     public Map<String, Object> decrementerStock(@RequestParam Long id, @RequestParam int qte) {
         // La validation du stock et le verrouillage sont centralisés dans le service.
@@ -90,7 +89,6 @@ public class ProduitController {
         if (page < 0 || taille < 1 || taille > 100) {
             throw new IllegalArgumentException("La page doit être positive ou nulle et la taille comprise entre 1 et 100.");
         }
-        // Un tri stable évite qu'un produit change de page sans modification des données.
         return PageRequest.of(page, taille, Sort.by("id"));
     }
 

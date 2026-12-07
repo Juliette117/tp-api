@@ -33,7 +33,7 @@ public class ProduitService {
     }
 
     public Produit creer(Produit produit) {
-        // save() avec un id fourni pourrait écraser un produit existant.
+        // save() avec un id fourni peut écraser un produit existant
         if (produit.getId() != null) {
             throw new IllegalArgumentException("L'identifiant est attribué par le serveur lors de la création.");
         }
@@ -42,7 +42,7 @@ public class ProduitService {
     }
 
     public Produit modifier(Produit produit) {
-        // On charge une ligne existante au lieu de laisser save() créer un produit par erreur.
+        // On charge une ligne existante au lieu de laisser save() créer un produit.
         Produit existant = findForUpdateById(produit.getId());
         existant.setNomProduit(produit.getNomProduit());
         existant.setReference(produit.getReference());
@@ -51,7 +51,6 @@ public class ProduitService {
         existant.setStock(produit.getStock());
         existant.setCategorie(produit.getCategorie());
         existant.setStatutCode(produit.getStatutCode());
-        // La date de création reste celle du produit initial. JPA enregistre les changements au commit.
         return existant;
     }
 
@@ -61,9 +60,9 @@ public class ProduitService {
 
     public Produit decrementerStock(Long id, int quantite) {
         if (quantite <= 0) {
-            throw new IllegalArgumentException("La quantité à retirer doit être strictement positive.");
+            throw new IllegalArgumentException("La quantité à retirer doit être positive.");
         }
-        // Le verrou reste détenu jusqu'au commit : deux retraits ne peuvent pas lire le même ancien stock.
+        // Deux retraits ne peuvent pas lire le même ancien stock.
         Produit produit = findForUpdateById(id);
         if (produit.getStock() < quantite) {
             throw new StockInsuffisantException();
@@ -82,7 +81,6 @@ public class ProduitService {
             filtre = filtre.and((racine, requete, cb) -> cb.equal(racine.get("categorie"), categorie));
         }
         if (motCle != null && !motCle.isBlank()) {
-            // %, _ et le caractère d'échappement restent des caractères littéraux du mot recherché.
             String motif = "%" + motCle.toLowerCase(Locale.ROOT)
                     .replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
             filtre = filtre.and((racine, requete, cb) ->

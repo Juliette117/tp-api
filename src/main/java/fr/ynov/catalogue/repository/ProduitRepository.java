@@ -11,13 +11,9 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 public interface ProduitRepository extends JpaRepository<Produit, Long>, JpaSpecificationExecutor<Produit> {
-    
-    // Spring Data déduit la recherche de ById ; @Lock protège les écritures concurrentes.
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
+
     Optional<Produit> findForUpdateById(Long id);
 
-    // Une somme ne peut pas être déduite du nom de la méthode : @Query est nécessaire.
     // Le total est calculé en base, sans charger tous les produits en mémoire.
-    @Query("select coalesce(sum(p.prixUnitaire * p.stock), 0) from Produit p")
     BigDecimal calculateTotalStockValueAtSellingPrice();
 }
