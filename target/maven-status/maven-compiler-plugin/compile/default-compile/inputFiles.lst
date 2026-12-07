@@ -1,0 +1,10 @@
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/CatalogueApplication.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/controller/GestionnaireErreurs.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/controller/ProduitController.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/dto/ProduitReponse.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/dto/ProduitRequete.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/entity/Produit.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/exception/ProduitIntrouvableException.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/exception/StockInsuffisantException.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/repository/ProduitRepository.java
+/Users/juliette/Documents/Dev/tp-api-ynov/src/main/java/fr/ynov/catalogue/service/ProduitService.java

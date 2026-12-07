@@ -1,9 +1,13 @@
-package fr.ynov.catalogue.model;
+package fr.ynov.catalogue.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 public class Produit {
@@ -12,23 +16,31 @@ public class Produit {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String nomProduit;
+    @Column(nullable = false, unique = true, length = 100)
     private String reference;
-    private double prix_unitaire;
-    private double prixAchat;
+    // BigDecimal représente exactement les montants décimaux, contrairement à double.
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal prixUnitaire;
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal prixAchat;
     private int stock;
+    @Column(nullable = false, length = 100)
     private String categorie;
-    private String dateCreation;
+    // Un type temporel permet les tris en base et une réponse JSON au format ISO 8601.
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime dateCreation;
     private int statutCode; // 1 = en vente, 2 = epuise, 3 = retire du catalogue
 
     public Produit() {
     }
 
-    public Produit(String nomProduit, String reference, double prix_unitaire, double prixAchat, int stock,
-                   String categorie, String dateCreation, int statutCode) {
+    public Produit(String nomProduit, String reference, BigDecimal prixUnitaire, BigDecimal prixAchat, int stock,
+                   String categorie, LocalDateTime dateCreation, int statutCode) {
         this.nomProduit = nomProduit;
         this.reference = reference;
-        this.prix_unitaire = prix_unitaire;
+        this.prixUnitaire = prixUnitaire;
         this.prixAchat = prixAchat;
         this.stock = stock;
         this.categorie = categorie;
@@ -60,19 +72,19 @@ public class Produit {
         this.reference = reference;
     }
 
-    public double getPrix_unitaire() {
-        return prix_unitaire;
+    public BigDecimal getPrixUnitaire() {
+        return prixUnitaire;
     }
 
-    public void setPrix_unitaire(double prix_unitaire) {
-        this.prix_unitaire = prix_unitaire;
+    public void setPrixUnitaire(BigDecimal prixUnitaire) {
+        this.prixUnitaire = prixUnitaire;
     }
 
-    public double getPrixAchat() {
+    public BigDecimal getPrixAchat() {
         return prixAchat;
     }
 
-    public void setPrixAchat(double prixAchat) {
+    public void setPrixAchat(BigDecimal prixAchat) {
         this.prixAchat = prixAchat;
     }
 
@@ -92,11 +104,11 @@ public class Produit {
         this.categorie = categorie;
     }
 
-    public String getDateCreation() {
+    public LocalDateTime getDateCreation() {
         return dateCreation;
     }
 
-    public void setDateCreation(String dateCreation) {
+    public void setDateCreation(LocalDateTime dateCreation) {
         this.dateCreation = dateCreation;
     }
 

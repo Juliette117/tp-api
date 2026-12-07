@@ -1,0 +1,11 @@
+fr/ynov/catalogue/controller/GestionnaireErreurs.class
+fr/ynov/catalogue/dto/ProduitRequete.class
+fr/ynov/catalogue/repository/ProduitRepository.class
+fr/ynov/catalogue/controller/ProduitController$CriteresRecherche.class
+fr/ynov/catalogue/exception/ProduitIntrouvableException.class
+fr/ynov/catalogue/controller/ProduitController.class
+fr/ynov/catalogue/service/ProduitService.class
+fr/ynov/catalogue/entity/Produit.class
+fr/ynov/catalogue/CatalogueApplication.class
+fr/ynov/catalogue/dto/ProduitReponse.class
+fr/ynov/catalogue/exception/StockInsuffisantException.class
